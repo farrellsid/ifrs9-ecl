@@ -1,0 +1,46 @@
+{
+  "k": 6,
+  "snapshot": "Mar-2019",
+  "n_loans_on_book": 912609,
+  "lgd_mixture": 0.9162423935631204,
+  "beta_ur": {
+    "rung": "M3",
+    "beta_ur": 0.034934760040596154,
+    "ci_lo": -0.003569153000449486,
+    "ci_hi": 0.07343867308164179,
+    "verdict": "not identified",
+    "g2_identified": 0
+  },
+  "beta_m1": -0.12039210169359146,
+  "beta_m2": 0.016278889194435018,
+  "weights": {
+    "base": 0.4,
+    "upside": 0.3,
+    "adverse": 0.2,
+    "severe": 0.1
+  },
+  "ecl_by_scenario_usd": {
+    "base": 1197208595.5798464,
+    "upside": 1187398375.4392054,
+    "adverse": 1236146202.9289863,
+    "severe": 1273918755.9597576
+  },
+  "ecl_weighted_usd": 1209724067.0454733,
+  "ecl_base_only_usd": 1197208595.5798464,
+  "ecl_downside_only_usd": 1236146202.9289863,
+  "downside_scenario": "adverse",
+  "ecl_at_weighted_path_usd": 1209376567.4326463,
+  "nonlinearity_gap_usd": 347499.6128270626,
+  "stress_scenario": "severe",
+  "stress_uplift_pct": 6.407418111023334,
+  "stress_uplift_pct_lo": -0.6297866517307815,
+  "stress_uplift_pct_hi": 13.990747564699381,
+  "stress_uplift_pct_m1_reference": -18.847650047430623,
+  "stress_uplift_pct_m2_reference": 2.9305196444849404,
+  "out_of_range_ur_pp": 14.0,
+  "severe_peak_national_ur_delta_pp": 6.2,
+  "out_of_range_states_at_severe_peak": [],
+  "g2_ci_note": "G2's verdict (results/g2.json) is \"not identified\": M3's CR2 interval covers numbers close to zero and M5's beta sits far outside +/-50% of M3's (plans/preregistration.md \u00a72.4). Per that section, the stress test is run at M3's CI bounds, not only at the point estimate -- the range below is the primary result, the point estimate is context.",
+  "m1_m2_note": "M1 (national UR, no state structure) and M2 (state UR + state FE, no calendar FE) are both period-confounded by construction (results/g2.json spec text): across 2007-2019, national unemployment fell for most of the panel while Lending Club's vintage mix and marketing shifted, so a rung with no calendar control reads part of that secular co-movement as the UR effect. M1's point estimate (results/g2.json) is actually negative, i.e. the naive specification says rising unemployment *lowers* default risk -- backwards, and exactly the confound \u00a72.4 names before any fit was run. Shown here as an upper/naive reference only, never as a substitute for the M3-at-CI-bounds number above.",
+  "stress_label_note": "Labelled \"relative-shock elasticity transferred to a national shock\" throughout (plan wording rule, work-order.md): this is M3's state-UR coefficient (fitted on realised 2007-2019 state unemployment moves) applied to a hypothetical forward national shock it never saw fitted against. It is not a forecast of 2019-2024 loss rates, in the same sense the Fed states its own DFAST scenarios \"are not forecasts\"."
+}

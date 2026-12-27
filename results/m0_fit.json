@@ -1,0 +1,30 @@
+{
+  "k": 5,
+  "l2": 0.0,
+  "terms": [
+    "age_cat",
+    "grade",
+    "term",
+    "vintage",
+    "fico_band"
+  ],
+  "age_cap": 60,
+  "prepay_tail_months": 3,
+  "n_cells_input": 236644,
+  "n_design_rows_default": 24073,
+  "n_design_rows_prepay": 23831,
+  "n_defaults_dropped_before_k": 37,
+  "n_coefficients_default": 79,
+  "n_coefficients_prepay": 79,
+  "loglik_default": -1510884.924189523,
+  "loglik_prepay": -3973228.3167517916,
+  "fit_seconds": {
+    "default": 0.06,
+    "prepay": 0.05
+  },
+  "peak_rss_mb": 263.2,
+  "fitted_on": "2026-06-16",
+  "age_pooling": "age keeps one dummy per month to age 60 (the longest contractual term); ages 61+ are pooled into a single level. Past age 60 the only loan-months left at risk are dating artefacts -- a charge-off whose default month is last payment + k and so lands after maturity, or a loan still flagged open at the 2019-03 snapshot past its own maturity. At k=6 that is 4,836 of 45,776,493 loan-months (0.011%, carrying 325 defaults) and the raw hazard there climbs from 0.022 at age 61 to 1.0 at age 72 on single-digit counts. Pooling keeps those rows in the likelihood (nothing is dropped) while giving the artefact one parameter instead of twelve near-empty ones, and no lifetime curve reads it: lifetime_curves runs to the contractual term.",
+  "default_risk_set": "the default hazard is fitted only on loan-months at age >= k, and predict_hazards returns exactly 0 below that. \u00a72.2 dates every default at (last payment | settlement flag | issue month) + k, and none of those bases precedes the issue month, so no default can be dated before age k: at k=6 the real panel has 0 defaults at ages 1 and 2 and 13/24/85 at ages 3/4/5, against 2,304 at age 6. Those 122 are the snapshot cap pulling the date back for loans issued within k months of 2019-03, not months of genuine early risk. Keeping them in separates the fit perfectly at the reference age level and the IRLS Hessian goes singular (seen, not predicted: a 5% sample fit failed this way before the rule was added). Dropping them removes 10,907,929 at-risk months (23.8%) and 122 of about 250k defaults (0.05%) from the default likelihood. The consequence to disclose: the k-month dating lag shifts the whole default curve right by k months, so the first k months of any projection -- and the first (k - age) months for a loan younger than k at the snapshot -- carry no modelled default risk. That is a property of the pre-registered dating rule, not a fitted result, and the Aalen-Johansen benchmark G1 compares against is built from the same dated panel, so the comparison is like for like.",
+  "prepay_risk_set": "the prepay hazard is fitted only on loan-months where a prepay exit is possible under \u00a72.2 (age <= term - 3), and predict_hazards returns exactly 0 outside that window. Those 893,521 at-risk months (2.0% of the panel) contain exactly 0 prepay events, so this drops no event: it is a structural zero, not a filter. Leaving them in would mix the zeros into the shared monthly age effect: 64.5% of the at-risk months at age 34 belong to 36-month loans that can no longer prepay by definition, so the pooled age-34 prepay hazard comes out at 0.0070 against the 0.0198 actually run by the 60-month loans that can -- a 2.8x understatement right where G1 reads the 36-month curve."
+}

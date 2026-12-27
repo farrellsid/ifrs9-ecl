@@ -1,0 +1,19 @@
+{
+  "k": 6,
+  "l2": 0.0,
+  "terms": [
+    "age_cat",
+    "grade",
+    "term",
+    "vintage",
+    "fico_band"
+  ],
+  "n_cells_input": 237711,
+  "n_design_rows_default": 23546,
+  "n_design_rows_prepay": 23839,
+  "n_defaults_dropped_before_k": 0,
+  "loglik_default": -1433999.3992080248,
+  "loglik_prepay": -3978700.3373183315,
+  "default_after_snapshot": "censor",
+  "fitted_on": "2026-06-28"
+}

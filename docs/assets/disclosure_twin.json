@@ -1,0 +1,123 @@
+{
+  "caption": "Different loans: compare the shape, not the size.",
+  "rows": [
+    {
+      "metric": "without_staging",
+      "institution": "TD (2020, C$)",
+      "value_m_or_pct": 31.0,
+      "unit": "pct"
+    },
+    {
+      "metric": "without_staging",
+      "institution": "CIBC (2020, C$)",
+      "value_m_or_pct": 743.0,
+      "unit": "cad_m_lower"
+    },
+    {
+      "metric": "without_staging",
+      "institution": "Engine (2019-03 snapshot, US$)",
+      "value_m_or_pct": 96.36,
+      "unit": "usd_m_lower"
+    },
+    {
+      "metric": "base_only",
+      "institution": "TD (2020, C$)",
+      "value_m_or_pct": 4.0,
+      "unit": "pct"
+    },
+    {
+      "metric": "base_only",
+      "institution": "CIBC (2020, C$)",
+      "value_m_or_pct": 204.0,
+      "unit": "cad_m_lower"
+    },
+    {
+      "metric": "base_only",
+      "institution": "Engine (2019-03 snapshot, US$)",
+      "value_m_or_pct": 12.52,
+      "unit": "usd_m_lower"
+    },
+    {
+      "metric": "downside_only",
+      "institution": "CIBC (2020, C$)",
+      "value_m_or_pct": 938.0,
+      "unit": "cad_m_higher"
+    },
+    {
+      "metric": "downside_only",
+      "institution": "Engine (adverse, 2019-03 snapshot, US$)",
+      "value_m_or_pct": 26.42,
+      "unit": "usd_m_higher"
+    }
+  ],
+  "bank_figures": {
+    "td": {
+      "source": "TD Bank Group, 2020 Annual Report, consolidated financial statements (ECL sensitivity table), page 47. Figures are in Canadian dollars (C$).",
+      "url": "https://www.td.com/document/PDF/ar2020/ar2020-Consolidated-Financial-Statements.pdf",
+      "currency": "CAD",
+      "stage12_weighted_cad_m": {
+        "2019": 4271,
+        "2020": 8500
+      },
+      "stage12_base_cad_m": {
+        "2019": 4104,
+        "2020": 8157
+      },
+      "all_performing_12m_ecl_cad_m": {
+        "2019": 3672,
+        "2020": 6482
+      },
+      "lifetime_staging_increment_cad_m": {
+        "2019": 599,
+        "2020": 2018
+      },
+      "lifetime_staging_increment_pct": {
+        "2019": 16,
+        "2020": 31
+      },
+      "weighting_adds_pct": {
+        "2019": 3.9,
+        "2020": 4.0
+      }
+    },
+    "cibc": {
+      "source": "CIBC FY2020 staging and scenario sensitivity (SEC exhibit R16). Page: not given in the verified source (SEC HTML exhibit, no page numbers). Figures are in Canadian dollars (C$).",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045520/000119312520308976/R16.htm",
+      "currency": "CAD",
+      "without_staging_lower_cad_m": {
+        "2019": 305,
+        "2020": 743
+      },
+      "base_only_lower_cad_m": {
+        "2019": 63,
+        "2020": 204
+      },
+      "downside_only_higher_cad_m": {
+        "2019": 254,
+        "2020": 938
+      }
+    },
+    "fed_june_2020": {
+      "source": "Federal Reserve, Assessment of Bank Capital during the Recent Coronavirus Event (June 2020). Page: not given in the verified source (web page, not a PDF with page numbers).",
+      "url": "https://federalreserve.gov/publications/assessment-of-bank-capital-during-the-recent-coronavirus-event-june-2020.htm",
+      "peak_unemployment_pct": {
+        "V": 19.5,
+        "U": 15.6,
+        "W": 16.0
+      },
+      "nine_quarter_loan_loss_pct": {
+        "V": 8.2,
+        "U": 10.3,
+        "W": 9.9,
+        "severely_adverse_dfast": 6.3
+      },
+      "caveat": "The Fed states this analysis \"does not take into account the effects of the unprecedented government support\".",
+      "scope_caveat": "Whole-bank loan portfolios (not unsecured consumer loans only) over nine quarters (2.25 years), not an 18-month window. Shape, not size: this is a different population and a different horizon from the 18-month unsecured-consumer number below (Mar-2019 snapshot through Sep-2020), not a like-for-like check."
+    },
+    "not_extracted": [
+      "RBC",
+      "BMO",
+      "Scotiabank"
+    ]
+  }
+}

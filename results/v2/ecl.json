@@ -1,0 +1,93 @@
+{
+  "k": 6,
+  "snapshot": "Mar-2019",
+  "ur_shift_pp": 0.0,
+  "lgd_mixture": 0.9162423935631204,
+  "beta_ur": {
+    "rung": "M3",
+    "beta_ur": 0.034934760040596154,
+    "ci_lo": -0.003569153000449486,
+    "ci_hi": 0.07343867308164179,
+    "verdict": "not identified",
+    "g2_identified": 0
+  },
+  "n_loans_on_book": 912609,
+  "funded_amnt_usd": 14591904925.0,
+  "status_mix": {
+    "Current": 878317,
+    "Late (31-120 days)": 21467,
+    "In Grace Period": 8436,
+    "Late (16-30 days)": 4349,
+    "Default": 40
+  },
+  "n_past_contractual_maturity": 6890,
+  "n_without_refreshed_fico": 1343,
+  "n_profile_state_pairs_without_ur": 0,
+  "n_profiles": 2998,
+  "ecl_12m_usd_performing": 776335343.400183,
+  "ecl_lifetime_usd_performing": 1286739480.7116003,
+  "ecl_lifetime_over_12m": 1.657453176195684,
+  "ecl_12m_usd_all_loans": 829972796.1927764,
+  "ecl_lifetime_usd_all_loans": 1342937978.1010003,
+  "stage3_ecl_usd": 48743675.94541259,
+  "headline": {
+    "pd_threshold": 2.0,
+    "fico_threshold": 40,
+    "stage3_months": 4,
+    "reserve_usd": 897186531.8724523,
+    "reserve_no_stage2_usd": 825079019.3455956,
+    "sicr_share_of_reserve": 0.08037070326542503,
+    "ecl_per_1000_lent": 61.485223244247,
+    "n_stage1": 746654,
+    "n_stage2": 161905,
+    "n_stage3": 4050,
+    "n_stage2_backstop": 17457,
+    "n_stage2_pd_rule": 0,
+    "n_stage2_fico_rule": 144448
+  },
+  "stage3_months_sensitivity": {
+    "stage3_months": 3,
+    "reserve_usd": 951376711.044836,
+    "n_stage3": 9223,
+    "sicr_share_of_reserve": 0.07221873567112044
+  },
+  "pd_ratio_percentiles": {
+    "50": 0.9875492791816952,
+    "90": 1.0,
+    "99": 1.0102814290955646,
+    "99.9": 1.018276436611748,
+    "100": 1.02399634225952
+  },
+  "n_loans_triggered_by_pd_rule": {
+    "1.5x": 0,
+    "2x": 0,
+    "2.5x": 0,
+    "3x": 0,
+    "3.5x": 0,
+    "4x": 0
+  },
+  "ur_change_since_issue_pp": {
+    "min": -4.999999999999999,
+    "p50": -0.40000000000000036,
+    "max": 0.7000000000000002
+  },
+  "ur_rise_needed_for_pd_threshold_pp": {
+    "1.5x": 11.60635160044011,
+    "2x": 19.841189112347397,
+    "2.5x": 26.228625323585273,
+    "3x": 31.44754071278751,
+    "3.5x": 35.86007080167681,
+    "4x": 39.682378224694794
+  },
+  "fico_drop_percentiles": {
+    "50": 0.0,
+    "90": 60.0,
+    "99": 150.0,
+    "99.9": 205.0,
+    "100": 310.0
+  },
+  "sicr_macro_note": "The \u00a72.5 PD-ratio SICR test compares the loan's remaining-lifetime default probability at today's unemployment with the same horizon's probability at the unemployment that prevailed when it was issued. M0 carries no macro term, so the only thing that can move between those two readings is unemployment, entering the default hazard's logit through the macro ladder's state-UR coefficient: logit(h_now) = logit(h_M0) + beta_ur * (UR_state(2019-03) - UR_state(issue month)). The denominator is M0 untouched. Every other input -- grade, term, vintage, FICO band, age -- is identical on both sides by construction, which is exactly why an application-data-only spine produces a near-zero SICR signal: it cannot see a borrower deteriorate. That is the pre-registered null the plan's \u00a75 bullet 2 names, and it is the reason A21 (refreshed FICO) exists.",
+  "g2_note": "G2's verdict (results/g2.json) is \"not identified\": M3's CR2 confidence interval covers zero and M5's beta is far outside +/-50% of M3's. The PD-ratio rule is still evaluated at M3's point estimate, because M3 is the rung \u00a72.4 registers the verdict's interval on and a staging rule needs one number; the CI bounds are reported beside it as a range. Running the stress test at those bounds is A12's job (ecl.scenarios), not this engine's.",
+  "scenario_note": "This reserve is the base-conditions reserve: realised unemployment to 2019-03, with no forward macro path and no scenario weighting. The downside-only half of the CIBC-style disclosure triplet needs the scenario paths A11 builds (ecl.scenarios); `run(ur_shift=...)` is the hook it plugs into -- it shifts every projected month's default-hazard logit by beta_ur * ur_shift, so a +2pp downside is one call with ur_shift=2.0.",
+  "fitted_on": "2026-06-28"
+}

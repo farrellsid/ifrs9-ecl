@@ -1,0 +1,562 @@
+{
+  "k": 6,
+  "n_loans_frozen": 912569,
+  "comparison_months": [
+    "Jan-2020",
+    "Mar-2020",
+    "Jun-2020",
+    "Sep-2020"
+  ],
+  "comparisons": {
+    "v1": [
+      {
+        "target_month": "Jan-2020",
+        "month_ahead": 10,
+        "observed_cutoff": "Jul-2019",
+        "predicted_pct": 9.891643835520988,
+        "observed_aligned_pct": 5.890076826370924,
+        "gap_pp": -4.0015670091500635
+      },
+      {
+        "target_month": "Mar-2020",
+        "month_ahead": 12,
+        "observed_cutoff": "Sep-2019",
+        "predicted_pct": 11.706098966810837,
+        "observed_aligned_pct": 7.178660960940856,
+        "gap_pp": -4.527438005869981
+      },
+      {
+        "target_month": "Jun-2020",
+        "month_ahead": 15,
+        "observed_cutoff": "Dec-2019",
+        "predicted_pct": 14.17089842215653,
+        "observed_aligned_pct": 8.691340657622945,
+        "gap_pp": -5.479557764533585
+      },
+      {
+        "target_month": "Sep-2020",
+        "month_ahead": 18,
+        "observed_cutoff": "Mar-2020",
+        "predicted_pct": 16.300096813207286,
+        "observed_aligned_pct": 9.91568150921723,
+        "gap_pp": -6.384415303990057
+      }
+    ],
+    "v2": [
+      {
+        "target_month": "Jan-2020",
+        "month_ahead": 10,
+        "observed_cutoff": "Jul-2019",
+        "predicted_pct": 7.523876911597719,
+        "observed_aligned_pct": 5.890076826370924,
+        "gap_pp": -1.6338000852267944
+      },
+      {
+        "target_month": "Mar-2020",
+        "month_ahead": 12,
+        "observed_cutoff": "Sep-2019",
+        "predicted_pct": 8.854729545276111,
+        "observed_aligned_pct": 7.178660960940856,
+        "gap_pp": -1.6760685843352556
+      },
+      {
+        "target_month": "Jun-2020",
+        "month_ahead": 15,
+        "observed_cutoff": "Dec-2019",
+        "predicted_pct": 10.65694720263857,
+        "observed_aligned_pct": 8.691340657622945,
+        "gap_pp": -1.9656065450156248
+      },
+      {
+        "target_month": "Sep-2020",
+        "month_ahead": 18,
+        "observed_cutoff": "Mar-2020",
+        "predicted_pct": 12.21205320430612,
+        "observed_aligned_pct": 9.91568150921723,
+        "gap_pp": -2.29637169508889
+      }
+    ]
+  },
+  "calibration": {
+    "v1": {
+      "by_grade": [
+        {
+          "grade": "A",
+          "n_loans": 197834,
+          "predicted_pct": 4.269544831442489,
+          "observed_aligned_pct": 2.432743261527815,
+          "gap_pp": -1.836801569914674
+        },
+        {
+          "grade": "B",
+          "n_loans": 270455,
+          "predicted_pct": 8.40368377174322,
+          "observed_aligned_pct": 5.31519382177316,
+          "gap_pp": -3.08848994997006
+        },
+        {
+          "grade": "C",
+          "n_loans": 267730,
+          "predicted_pct": 13.553430951784293,
+          "observed_aligned_pct": 8.376849073634727,
+          "gap_pp": -5.176581878149566
+        },
+        {
+          "grade": "D",
+          "n_loans": 122767,
+          "predicted_pct": 19.25811683262425,
+          "observed_aligned_pct": 11.843467414813755,
+          "gap_pp": -7.4146494178104945
+        },
+        {
+          "grade": "E",
+          "n_loans": 41447,
+          "predicted_pct": 23.59634781836269,
+          "observed_aligned_pct": 14.334040353835292,
+          "gap_pp": -9.2623074645274
+        },
+        {
+          "grade": "F",
+          "n_loans": 9494,
+          "predicted_pct": 30.167970683304436,
+          "observed_aligned_pct": 17.143476432031225,
+          "gap_pp": -13.024494251273211
+        },
+        {
+          "grade": "G",
+          "n_loans": 2842,
+          "predicted_pct": 36.23077030099079,
+          "observed_aligned_pct": 20.183353101355806,
+          "gap_pp": -16.047417199634985
+        }
+      ],
+      "by_vintage": [
+        {
+          "vintage": 2014,
+          "n_loans": 12526,
+          "predicted_pct": 4.653427650349002,
+          "observed_aligned_pct": 4.204072946877415,
+          "gap_pp": -0.44935470347158724
+        },
+        {
+          "vintage": 2015,
+          "n_loans": 45549,
+          "predicted_pct": 11.661515293510858,
+          "observed_aligned_pct": 6.574226132819823,
+          "gap_pp": -5.087289160691035
+        },
+        {
+          "vintage": 2016,
+          "n_loans": 141302,
+          "predicted_pct": 10.965117847175188,
+          "observed_aligned_pct": 6.789013795655278,
+          "gap_pp": -4.17610405151991
+        },
+        {
+          "vintage": 2017,
+          "n_loans": 274258,
+          "predicted_pct": 11.843667969949268,
+          "observed_aligned_pct": 7.959776960219525,
+          "gap_pp": -3.8838910097297425
+        },
+        {
+          "vintage": 2018,
+          "n_loans": 438924,
+          "predicted_pct": 12.105678036743035,
+          "observed_aligned_pct": 7.021949117712814,
+          "gap_pp": -5.083728919030221
+        }
+      ]
+    },
+    "v2": {
+      "by_grade": [
+        {
+          "grade": "A",
+          "n_loans": 197834,
+          "predicted_pct": 2.979840807577952,
+          "observed_aligned_pct": 2.432743261527815,
+          "gap_pp": -0.547097546050137
+        },
+        {
+          "grade": "B",
+          "n_loans": 270455,
+          "predicted_pct": 6.164601051221627,
+          "observed_aligned_pct": 5.31519382177316,
+          "gap_pp": -0.8494072294484676
+        },
+        {
+          "grade": "C",
+          "n_loans": 267730,
+          "predicted_pct": 10.293040175694559,
+          "observed_aligned_pct": 8.376849073634727,
+          "gap_pp": -1.9161911020598321
+        },
+        {
+          "grade": "D",
+          "n_loans": 122767,
+          "predicted_pct": 14.615000208701204,
+          "observed_aligned_pct": 11.843467414813755,
+          "gap_pp": -2.7715327938874488
+        },
+        {
+          "grade": "E",
+          "n_loans": 41447,
+          "predicted_pct": 18.85913476203941,
+          "observed_aligned_pct": 14.334040353835292,
+          "gap_pp": -4.525094408204119
+        },
+        {
+          "grade": "F",
+          "n_loans": 9494,
+          "predicted_pct": 24.88944803786279,
+          "observed_aligned_pct": 17.143476432031225,
+          "gap_pp": -7.7459716058315635
+        },
+        {
+          "grade": "G",
+          "n_loans": 2842,
+          "predicted_pct": 30.764237702826875,
+          "observed_aligned_pct": 20.183353101355806,
+          "gap_pp": -10.58088460147107
+        }
+      ],
+      "by_vintage": [
+        {
+          "vintage": 2014,
+          "n_loans": 12526,
+          "predicted_pct": 4.09157200497675,
+          "observed_aligned_pct": 4.204072946877415,
+          "gap_pp": 0.11250094190066484
+        },
+        {
+          "vintage": 2015,
+          "n_loans": 45549,
+          "predicted_pct": 10.219391512032223,
+          "observed_aligned_pct": 6.574226132819823,
+          "gap_pp": -3.6451653792123997
+        },
+        {
+          "vintage": 2016,
+          "n_loans": 141302,
+          "predicted_pct": 9.562193237152451,
+          "observed_aligned_pct": 6.789013795655278,
+          "gap_pp": -2.773179441497173
+        },
+        {
+          "vintage": 2017,
+          "n_loans": 274258,
+          "predicted_pct": 9.901617471460405,
+          "observed_aligned_pct": 7.959776960219525,
+          "gap_pp": -1.9418405112408799
+        },
+        {
+          "vintage": 2018,
+          "n_loans": 438924,
+          "predicted_pct": 8.016875334775646,
+          "observed_aligned_pct": 7.021949117712814,
+          "gap_pp": -0.9949262170628321
+        }
+      ]
+    }
+  },
+  "date_profile": {
+    "current_last_pymnt": {
+      "status": "Current",
+      "n_total": 460144,
+      "distribution": [
+        {
+          "month": "May-2020",
+          "n": 439804
+        },
+        {
+          "month": "Jun-2020",
+          "n": 15497
+        },
+        {
+          "month": "Jul-2020",
+          "n": 3720
+        },
+        {
+          "month": "Apr-2020",
+          "n": 937
+        },
+        {
+          "month": "Mar-2020",
+          "n": 161
+        },
+        {
+          "month": "other/missing (<100 combined)",
+          "n": 25
+        }
+      ]
+    },
+    "current_next_pymnt": {
+      "status": "Current",
+      "n_total": 460144,
+      "distribution": [
+        {
+          "month": "Jun-2020",
+          "n": 404438
+        },
+        {
+          "month": "Jul-2020",
+          "n": 35079
+        },
+        {
+          "month": "Aug-2020",
+          "n": 15488
+        },
+        {
+          "month": "Sep-2020",
+          "n": 3722
+        },
+        {
+          "month": "May-2020",
+          "n": 1296
+        },
+        {
+          "month": "other/missing (<100 combined)",
+          "n": 121
+        }
+      ]
+    },
+    "current_last_credit_pull": {
+      "status": "Current",
+      "n_total": 460144,
+      "distribution": [
+        {
+          "month": "May-2020",
+          "n": 450116
+        },
+        {
+          "month": "Mar-2020",
+          "n": 1365
+        },
+        {
+          "month": "Nov-2019",
+          "n": 897
+        },
+        {
+          "month": "Apr-2020",
+          "n": 884
+        },
+        {
+          "month": "Jan-2020",
+          "n": 822
+        },
+        {
+          "month": "Jul-2019",
+          "n": 748
+        },
+        {
+          "month": "other/missing (<100 combined)",
+          "n": 560
+        },
+        {
+          "month": "Oct-2019",
+          "n": 509
+        },
+        {
+          "month": "Sep-2019",
+          "n": 479
+        },
+        {
+          "month": "Aug-2019",
+          "n": 409
+        },
+        {
+          "month": "Apr-2019",
+          "n": 373
+        },
+        {
+          "month": "Feb-2020",
+          "n": 308
+        },
+        {
+          "month": "Jun-2019",
+          "n": 295
+        },
+        {
+          "month": "Dec-2019",
+          "n": 284
+        },
+        {
+          "month": "Jan-2019",
+          "n": 275
+        },
+        {
+          "month": "Mar-2019",
+          "n": 252
+        },
+        {
+          "month": "Feb-2019",
+          "n": 249
+        },
+        {
+          "month": "May-2019",
+          "n": 217
+        },
+        {
+          "month": "Dec-2018",
+          "n": 215
+        },
+        {
+          "month": "Oct-2018",
+          "n": 185
+        },
+        {
+          "month": "Nov-2018",
+          "n": 184
+        },
+        {
+          "month": "Sep-2018",
+          "n": 155
+        },
+        {
+          "month": "Sep-2017",
+          "n": 154
+        },
+        {
+          "month": "Jul-2018",
+          "n": 109
+        },
+        {
+          "month": "Aug-2018",
+          "n": 100
+        }
+      ]
+    },
+    "fully_paid_last_pymnt": {
+      "status": "Fully Paid",
+      "n_total": 354962,
+      "distribution": [
+        {
+          "month": "Apr-2019",
+          "n": 32867
+        },
+        {
+          "month": "Jul-2019",
+          "n": 30297
+        },
+        {
+          "month": "May-2019",
+          "n": 28300
+        },
+        {
+          "month": "Aug-2019",
+          "n": 25720
+        },
+        {
+          "month": "Jun-2019",
+          "n": 25103
+        },
+        {
+          "month": "Oct-2019",
+          "n": 25096
+        },
+        {
+          "month": "Dec-2019",
+          "n": 24706
+        },
+        {
+          "month": "Sep-2019",
+          "n": 24308
+        },
+        {
+          "month": "Mar-2020",
+          "n": 24200
+        },
+        {
+          "month": "Jan-2020",
+          "n": 23188
+        },
+        {
+          "month": "Nov-2019",
+          "n": 22620
+        },
+        {
+          "month": "Apr-2020",
+          "n": 22263
+        },
+        {
+          "month": "Feb-2020",
+          "n": 18223
+        },
+        {
+          "month": "May-2020",
+          "n": 14713
+        },
+        {
+          "month": "Mar-2019",
+          "n": 12951
+        },
+        {
+          "month": "Feb-2019",
+          "n": 240
+        },
+        {
+          "month": "Jun-2020",
+          "n": 159
+        },
+        {
+          "month": "other/missing (<100 combined)",
+          "n": 8
+        }
+      ]
+    }
+  },
+  "asof_signed_err_pp": {
+    "v1": {
+      "M0": {
+        "with_2019q1_pp": -0.1552789189684974,
+        "without_2019q1_pp": -0.11386334361481996
+      },
+      "M2": {
+        "with_2019q1_pp": -0.2250949147335525,
+        "without_2019q1_pp": -0.17089512430608791
+      },
+      "M3": {
+        "with_2019q1_pp": -0.3446571609951534,
+        "without_2019q1_pp": -0.28371241827641985
+      }
+    },
+    "v2": {
+      "M0": {
+        "with_2019q1_pp": -0.11550230610007012,
+        "without_2019q1_pp": -0.11386334361481996
+      },
+      "M2": {
+        "with_2019q1_pp": -0.17532203673675,
+        "without_2019q1_pp": -0.17089512430608236
+      },
+      "M3": {
+        "with_2019q1_pp": -0.29488428299834735,
+        "without_2019q1_pp": -0.283712418276411
+      }
+    }
+  },
+  "coverage": {
+    "g1_target_vintages": [
+      2014,
+      2015
+    ],
+    "open_book_share_g1_vintages": {
+      "n_loans": 58075,
+      "n_loans_pct": 6.363902346014384,
+      "funded_amnt_usd": 1169357700.0,
+      "funded_amnt_pct": 8.014057854037153
+    },
+    "open_book_share_2017_2018": {
+      "n_loans": 713182,
+      "n_loans_pct": 78.15102200491141,
+      "funded_amnt_usd": 11261640825.0,
+      "funded_amnt_pct": 77.18035388396271
+    },
+    "a13_window_coverage_2017_2018": {
+      "total_at_risk_months": 11345610.0,
+      "in_window_at_risk_months": 11345610.0,
+      "in_window_pct": 100.0
+    }
+  },
+  "generated_on": "2026-06-28"
+}

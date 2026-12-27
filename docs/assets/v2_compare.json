@@ -1,0 +1,86 @@
+{
+  "note": "v2 is not a second frozen prediction. It is a same-spec refit, built and run after reviewers had already seen v1's 2020 mismatch and diagnosed one candidate cause in the dating logic (a fix to how late charge-offs are dated at the snapshot). v2 only checks whether that one fix explains v1's miss; it does not replace v1 as a committed, pre-registered forecast. See results/v2.md.",
+  "n_loans": 912569,
+  "checkpoints": {
+    "v1": [
+      {
+        "target_month": "Jan-2020",
+        "month_ahead": 10,
+        "observed_cutoff": "Jul-2019",
+        "predicted_pct": 9.891643835520988,
+        "observed_aligned_pct": 5.890076826370924,
+        "gap_pp": -4.0015670091500635
+      },
+      {
+        "target_month": "Mar-2020",
+        "month_ahead": 12,
+        "observed_cutoff": "Sep-2019",
+        "predicted_pct": 11.706098966810837,
+        "observed_aligned_pct": 7.178660960940856,
+        "gap_pp": -4.527438005869981
+      },
+      {
+        "target_month": "Jun-2020",
+        "month_ahead": 15,
+        "observed_cutoff": "Dec-2019",
+        "predicted_pct": 14.17089842215653,
+        "observed_aligned_pct": 8.691340657622945,
+        "gap_pp": -5.479557764533585
+      },
+      {
+        "target_month": "Sep-2020",
+        "month_ahead": 18,
+        "observed_cutoff": "Mar-2020",
+        "predicted_pct": 16.300096813207286,
+        "observed_aligned_pct": 9.91568150921723,
+        "gap_pp": -6.384415303990057
+      }
+    ],
+    "v2": [
+      {
+        "target_month": "Jan-2020",
+        "month_ahead": 10,
+        "observed_cutoff": "Jul-2019",
+        "predicted_pct": 7.523876911597719,
+        "observed_aligned_pct": 5.890076826370924,
+        "gap_pp": -1.6338000852267944
+      },
+      {
+        "target_month": "Mar-2020",
+        "month_ahead": 12,
+        "observed_cutoff": "Sep-2019",
+        "predicted_pct": 8.854729545276111,
+        "observed_aligned_pct": 7.178660960940856,
+        "gap_pp": -1.6760685843352556
+      },
+      {
+        "target_month": "Jun-2020",
+        "month_ahead": 15,
+        "observed_cutoff": "Dec-2019",
+        "predicted_pct": 10.65694720263857,
+        "observed_aligned_pct": 8.691340657622945,
+        "gap_pp": -1.9656065450156248
+      },
+      {
+        "target_month": "Sep-2020",
+        "month_ahead": 18,
+        "observed_cutoff": "Mar-2020",
+        "predicted_pct": 12.21205320430612,
+        "observed_aligned_pct": 9.91568150921723,
+        "gap_pp": -2.29637169508889
+      }
+    ]
+  },
+  "headline_reserve_usd": {
+    "v1": 1197208595.5798464,
+    "v2": 897186531.8724523
+  },
+  "reserve_per_1000_usd": {
+    "v1": 82.0460797773356,
+    "v2": 61.485223244247
+  },
+  "sicr_share_of_reserve": {
+    "v1": 0.08048987621351494,
+    "v2": 0.08037070326542503
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "months": [
+    "Jan-2020",
+    "Feb-2020",
+    "Mar-2020",
+    "Apr-2020",
+    "May-2020",
+    "Jun-2020",
+    "Jul-2020",
+    "Aug-2020",
+    "Sep-2020"
+  ],
+  "rows": [
+    {
+      "month": "Jan-2020",
+      "reserve_staging_only_usd": 1048930883.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 5.6,
+      "reserve_econ_beta_ur_usd": 1036666090.0,
+      "reserve_econ_ci_lo_usd": 1050200732.0,
+      "reserve_econ_ci_hi_usd": 1023488382.0
+    },
+    {
+      "month": "Feb-2020",
+      "reserve_staging_only_usd": 1015878077.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 5.7,
+      "reserve_econ_beta_ur_usd": 1005635385.0,
+      "reserve_econ_ci_lo_usd": 1016939331.0,
+      "reserve_econ_ci_hi_usd": 994645848.0
+    },
+    {
+      "month": "Mar-2020",
+      "reserve_staging_only_usd": 981608423.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 7.2,
+      "reserve_econ_beta_ur_usd": 980249162.0,
+      "reserve_econ_ci_lo_usd": 981770027.0,
+      "reserve_econ_ci_hi_usd": 979219330.0
+    },
+    {
+      "month": "Apr-2020",
+      "reserve_staging_only_usd": 946949575.0,
+      "sicr_extra_usd": 233199.0,
+      "n_stage2": 167071,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 30.5,
+      "reserve_econ_beta_ur_usd": 1106069086.0,
+      "reserve_econ_ci_lo_usd": 933341768.0,
+      "reserve_econ_ci_hi_usd": 1342254578.0
+    },
+    {
+      "month": "May-2020",
+      "reserve_staging_only_usd": 911417417.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 24.7,
+      "reserve_econ_beta_ur_usd": 1068778305.0,
+      "reserve_econ_ci_lo_usd": 897636923.0,
+      "reserve_econ_ci_hi_usd": 1294485596.0
+    },
+    {
+      "month": "Jun-2020",
+      "reserve_staging_only_usd": 876252348.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 18.9,
+      "reserve_econ_beta_ur_usd": 1024449485.0,
+      "reserve_econ_ci_lo_usd": 863005628.0,
+      "reserve_econ_ci_hi_usd": 1231238451.0
+    },
+    {
+      "month": "Jul-2020",
+      "reserve_staging_only_usd": 841362404.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 16.7,
+      "reserve_econ_beta_ur_usd": 993261254.0,
+      "reserve_econ_ci_lo_usd": 827672973.0,
+      "reserve_econ_ci_hi_usd": 1202795479.0
+    },
+    {
+      "month": "Aug-2020",
+      "reserve_staging_only_usd": 806690615.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 13.9,
+      "reserve_econ_beta_ur_usd": 955536635.0,
+      "reserve_econ_ci_lo_usd": 793199415.0,
+      "reserve_econ_ci_hi_usd": 1159791767.0
+    },
+    {
+      "month": "Sep-2020",
+      "reserve_staging_only_usd": 772633142.0,
+      "sicr_extra_usd": 0.0,
+      "n_stage2": 161905,
+      "n_stage3": 4010,
+      "max_state_ur_pct": 13.3,
+      "reserve_econ_beta_ur_usd": 922811796.0,
+      "reserve_econ_ci_lo_usd": 759005210.0,
+      "reserve_econ_ci_hi_usd": 1129038091.0
+    }
+  ],
+  "baseline_mar2019": {
+    "reserve_usd": 1196806219.942655,
+    "label": "Mar-2019"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "k": 6,
+  "l2": 0.0,
+  "censor_cal_m": 24191,
+  "predict_start": 24192,
+  "predict_end": 24230,
+  "freeze_quarters_n": 4,
+  "models": {
+    "M0": {
+      "arm": "A13 M0",
+      "abs_err_pp": 0.1552789189684974,
+      "n_fit_cells": 119298,
+      "n_coef": null,
+      "quarter_freeze": null,
+      "freeze_quarters": []
+    },
+    "M2": {
+      "arm": "A13 M2",
+      "abs_err_pp": 0.2250949147335525,
+      "n_fit_cells": 656541,
+      "n_coef": 120,
+      "quarter_freeze": null,
+      "freeze_quarters": []
+    },
+    "M3": {
+      "arm": "A13 M3",
+      "abs_err_pp": 0.3446571609951534,
+      "n_fit_cells": 656541,
+      "n_coef": 149,
+      "quarter_freeze": 0.9569895550648206,
+      "freeze_quarters": [
+        8060,
+        8061,
+        8062,
+        8063
+      ]
+    }
+  },
+  "score_band_note": "fico_band is a fixed binning of origination FICO: it needs nothing fitted and is unchanged inside the 2016-2019 window, so unlike the plan's original wording (\"refit the score band\"), A13 has no score refit to do. M0's fico_band term is exactly the registered binning; only its *hazard coefficients* come from the censored (<= 2015-12) panel, the same as every other M0 term.",
+  "realised_ur_note": "state unemployment is read at its actual historical value throughout -- for fitting (cal_m <= Dec-2015) and for prediction (Jan-2016..Mar-2019) alike, at the same k-month lag as the registered G2 ladder. This is a backtest of the model shapes M0/M2/M3 already describe, not a forecast under an assumed macro path -- that is A11/A12's job, run on scenario UR paths instead.",
+  "unseen_vintage_note": "loans issued after the censor date (vintage 2016+) appear only in the observed counts, never in training, so the model has not fitted a dummy for that vintage (or, for M2/M3, any other category -- e.g. a state -- entirely absent before 2015-12). Their predicted hazard falls back to the reference level for that term, the same already-established convention ecl.hazard uses for any unseen category. This is a disclosed approximation, not an error.",
+  "generated_on": "2026-06-16"
+}

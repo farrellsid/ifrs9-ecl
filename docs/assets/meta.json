@@ -1,0 +1,23 @@
+{
+  "k": 6,
+  "frozen_snapshot": "Mar-2019",
+  "predicted_month": "Sep-2020",
+  "n_loans_frozen": 912569,
+  "n_loans_on_book": 912609,
+  "funded_amnt_usd": 14591330900.0,
+  "target_months": [
+    "Jan-2020",
+    "Feb-2020",
+    "Mar-2020",
+    "Apr-2020",
+    "May-2020",
+    "Jun-2020",
+    "Jul-2020",
+    "Aug-2020",
+    "Sep-2020"
+  ],
+  "training_range_ur_pp": 14.0,
+  "n_states_above_training_range": 22,
+  "g2_identified": 0,
+  "g2_verdict": "not identified"
+}

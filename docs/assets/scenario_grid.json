@@ -1,0 +1,43 @@
+{
+  "points": [
+    {
+      "scenario": "base",
+      "weight": 0.4,
+      "peak_national_ur_delta_pp": 0.0,
+      "reserve_usd": 1197208595.5798464
+    },
+    {
+      "scenario": "upside",
+      "weight": 0.3,
+      "peak_national_ur_delta_pp": -0.5,
+      "reserve_usd": 1187398375.4392054
+    },
+    {
+      "scenario": "adverse",
+      "weight": 0.2,
+      "peak_national_ur_delta_pp": 3.2,
+      "reserve_usd": 1236146202.9289863
+    },
+    {
+      "scenario": "severe",
+      "weight": 0.1,
+      "peak_national_ur_delta_pp": 6.2,
+      "reserve_usd": 1273918755.9597576
+    }
+  ],
+  "weights": {
+    "base": 0.4,
+    "upside": 0.3,
+    "adverse": 0.2,
+    "severe": 0.1
+  },
+  "weighted_reserve_usd": 1209724067.0454733,
+  "stress": {
+    "scenario": "severe",
+    "uplift_pct": 6.407418111023334,
+    "uplift_pct_lo": -0.6297866517307815,
+    "uplift_pct_hi": 13.990747564699381
+  },
+  "out_of_range_ur_pp": 14.0,
+  "note": "Blend of the nearest precomputed scenario points (linear interpolation over peak national unemployment delta, pp). Not a live refit: sparse GLMs over millions of cells do not run in a browser."
+}

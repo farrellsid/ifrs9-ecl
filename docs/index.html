@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loan-loss model, pressed through 2020</title>
+<style>
+  :root {
+    --ink: #1b1f24; --paper: #faf8f5; --panel: #ffffff; --line: #d8d3cc;
+    --accent: #7a3b2e; --accent-soft: #f1e4de; --muted: #6a6560;
+    --good: #2e6b4f; --bad: #a3372b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+  header { padding: 2rem 1.5rem 1rem; max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0 0 0.5rem; font-size: 1.55rem; line-height: 1.3; }
+  header .subtitle { color: var(--muted); max-width: 72ch; }
+  header .tagline {
+    display: inline-block; margin-top: 0.6rem; font-size: 0.85rem; color: var(--accent);
+    background: var(--accent-soft); padding: 0.2rem 0.6rem; border-radius: 1rem;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+
+  /* jargon: dotted underline + hover tooltip; first use also carries an inline gloss in prose */
+  .term { border-bottom: 1px dotted var(--muted); cursor: help; }
+
+  /* a source citation, deliberately NOT a link and NOT bracketed -- small, muted, plain text */
+  .run-ref {
+    font-size: 0.72rem; color: var(--muted); font-variant: tabular-nums; margin-left: 0.3rem;
+    white-space: nowrap;
+  }
+
+  .headline-compare {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.1rem 1.2rem; margin: 1rem 0 1.2rem;
+  }
+  .headline-compare h2 {
+    margin: 0 0 0.6rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .compare-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .compare-tile { flex: 1 1 220px; }
+  .compare-tile .label { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.2rem; }
+  .compare-tile .value { font-size: 1.6rem; font-weight: 700; }
+  .compare-tile .value.departure { color: var(--bad); }
+  .compare-takeaway { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--line);
+    font-size: 0.92rem; }
+
+  nav.tabs { display: flex; gap: 0.5rem; margin: 1rem 0; border-bottom: 1px solid var(--line); }
+  nav.tabs button {
+    background: none; border: none; padding: 0.6rem 1rem; font-size: 0.95rem; cursor: pointer;
+    color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  nav.tabs button.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin: 0.8rem 0 1.2rem;
+    padding: 0.8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .controls button#playBtn {
+    background: var(--accent); color: #fff; border: none; border-radius: 6px;
+    padding: 0.45rem 0.9rem; font-size: 0.9rem; cursor: pointer;
+  }
+  .controls input[type=range] { flex: 1 1 160px; min-width: 140px; }
+  .controls #monthLabel { font-weight: 600; min-width: 4.5rem; text-align: center; }
+  .controls .toggle { font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+
+  .map-wrap {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1rem; margin-bottom: 1.2rem;
+  }
+  .map-caption { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.6rem; }
+  #map { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .region-col { flex: 1 1 200px; min-width: 150px; }
+  .region-col h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 0.4rem; }
+  .region-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tile {
+    width: 34px; height: 34px; border-radius: 4px; display: flex; align-items: center;
+    justify-content: center; font-size: 0.68rem; font-weight: 600; color: #1b1f24;
+    border: 1px solid rgba(0,0,0,0.08); cursor: default;
+  }
+  .legend { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.75rem; color: var(--muted); }
+  .legend .swatch { width: 18px; height: 12px; display: inline-block; border-radius: 2px; }
+  .legend .scale { display: flex; }
+
+  .counters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+  .counter {
+    flex: 1 1 320px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+  .counter-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .counter-value { font-size: 1.7rem; font-weight: 700; }
+  .counter-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+  .runoff-note { font-size: 0.78rem; color: var(--muted); margin: 0.2rem 0 1.2rem; }
+
+  .reference-lines {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 0.9rem 1.2rem; margin-bottom: 1.2rem; font-size: 0.85rem;
+  }
+  .reference-lines h3 { margin: 0 0 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .reference-lines p { margin: 0.3rem 0; }
+
+  details.bank-note {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 0.9rem 1.2rem; margin-bottom: 1.2rem;
+  }
+  details.bank-note summary { cursor: pointer; font-weight: 600; }
+  table.bank-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.85rem; }
+  table.bank-table th, table.bank-table td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--line); }
+  table.bank-table th { color: var(--muted); font-weight: 600; }
+  .source-links { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; }
+  .source-links a { color: var(--accent); }
+
+  .v2-panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+  }
+  .v2-panel h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+  .v2-panel .v2-intro { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.8rem; }
+  .toggle-row { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+  .v2-toggle-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.85rem; cursor: pointer;
+  }
+  .v2-toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  table.v2-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 0.7rem; }
+  table.v2-table th, table.v2-table td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); }
+  table.v2-table th { color: var(--muted); font-weight: 600; }
+  .v2-headline { font-size: 0.88rem; margin: 0.4rem 0; }
+  .v2-caveat { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; border-top: 1px dashed var(--line); padding-top: 0.6rem; }
+
+  .scenario-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; }
+  .scenario-panel input[type=range] { width: 100%; }
+  .scenario-marks { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: -0.3rem; }
+  .scenario-output { margin-top: 1rem; }
+  .scenario-output .big { font-size: 1.6rem; font-weight: 700; }
+  .scenario-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+  .scenario-ref { font-size: 0.85rem; margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: 0.8rem; }
+
+  footer {
+    max-width: 980px; margin: 0 auto; padding: 1.5rem; border-top: 1px solid var(--line);
+    font-size: 0.85rem; color: var(--muted);
+  }
+  footer h2 { font-size: 0.95rem; color: var(--ink); margin-bottom: 0.5rem; }
+  footer ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+  footer li { margin-bottom: 0.3rem; }
+  .map-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.6rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>A lender has to set aside money today for loans that might go bad tomorrow.</h1>
+  <p class="subtitle">In March 2020 that got hard very quickly, because unemployment was about
+    to jump to levels none of these models had ever seen. This page takes a real
+    <span class="term" title="A loan-loss reserve model, the calculation IFRS 9 requires.">loan-loss
+    reserve model</span> (<span class="term" title="International Financial Reporting Standard 9:
+    the accounting rule that tells a lender how much to set aside today for loans that might go
+    bad later.">IFRS 9</span>, built on 2.26M real U.S. consumer loans), freezes it at that
+    point, and checks what it got right and wrong once 2020 played out.</p>
+  <span class="tagline">Fitted to Mar-2019 data, then frozen and left unchanged</span>
+  <p class="map-note" id="popSummary"></p>
+</header>
+
+<main>
+  <section class="headline-compare">
+    <h2>What the frozen model said, vs. what happened</h2>
+    <div class="compare-row">
+      <div class="compare-tile">
+        <div class="label">Model expected, by Sep-2020 (locked in before 2020 was read)</div>
+        <div class="value" id="hcPredicted">n/a</div>
+      </div>
+      <div class="compare-tile">
+        <div class="label">What happened: the <span class="term" title="The outcome
+          definition written down and locked before anyone looked at 2020: 30+ days late,
+          charged off, defaulted, or in an active hardship plan (a lender-approved pause or cut
+          to payments).">registered</span> definition</div>
+        <div class="value" id="hcRegistered">n/a</div>
+      </div>
+      <div class="compare-tile">
+        <div class="label">What happened: a stricter reading (not the registered definition,
+          so it is shown second)</div>
+        <div class="value departure" id="hcStrict">n/a</div>
+      </div>
+    </div>
+    <p class="compare-takeaway" id="hcTakeaway"></p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="play">Press play on 2020</button>
+    <button class="tab-btn" data-tab="scenario">Try your own scenario</button>
+  </nav>
+
+  <section id="tab-play" class="tab-panel active">
+    <div class="controls">
+      <button id="playBtn">▶ Play Jan-Sep 2020</button>
+      <input type="range" id="monthSlider" min="0" max="8" value="0" step="1">
+      <span id="monthLabel">Jan-2020</span>
+      <label class="toggle"><input type="checkbox" id="hardshipToggle" checked> count an active
+        hardship plan as distress (this is the registered 2020 definition; uncheck it for the
+        stricter, unregistered view)</label>
+    </div>
+
+    <div class="map-wrap">
+      <p class="map-caption">Actual state unemployment, Jan-Sep 2020 (U.S. BLS via FRED). States
+        are grouped by U.S. Census region instead of being drawn on a real map (see the note
+        below).</p>
+      <div id="map"></div>
+      <div class="legend">
+        <span>Unemployment:</span>
+        <span class="scale" id="legendScale"></span>
+      </div>
+      <p class="map-note">Schematic layout (4 Census regions, states in alphabetical order within
+        each). A geographic map was not an option because no boundary-path data was available
+        offline. Only the color carries a value. Where a state sits inside its region means
+        nothing.</p>
+    </div>
+
+    <div class="counters">
+      <div class="counter">
+        <div class="counter-label">Reserve the frozen model demanded, this month</div>
+        <div class="counter-value" id="reserveValue">n/a</div>
+        <div class="counter-sub" id="reserveSub"></div>
+      </div>
+      <div class="counter">
+        <div class="counter-label" id="distressLabel">Loans 30+ days late, charged off, or
+          Default: by the 2020 file's own snapshot (Dec-2020)</div>
+        <div class="counter-value" id="distressValue">n/a</div>
+        <div class="counter-sub" id="distressSub"></div>
+      </div>
+    </div>
+    <p class="runoff-note">The reserve above falls through the year mostly because the book is
+      being paid down and getting closer to payoff. It does not mean the model thinks risk is
+      falling. This series has no forward-looking economic adjustment built in (for that, see
+      the "economy-aware" range under the reserve figure).</p>
+
+    <div class="reference-lines">
+      <h3>Reference lines</h3>
+      <div id="referenceLines"></div>
+    </div>
+
+    <details class="bank-note">
+      <summary>TD's and CIBC's disclosures next to this engine's numbers</summary>
+      <div id="bankNote"></div>
+    </details>
+
+    <div class="v2-panel">
+      <h3>Before you trust this: v1 (frozen, blind) vs. v2 (not blind)</h3>
+      <p class="v2-intro" id="v2Intro"></p>
+      <div class="toggle-row">
+        <button class="v2-toggle-btn active" data-series="v1">v1: frozen, blind</button>
+        <button class="v2-toggle-btn" data-series="v2">v2: not blind, diagnostic refit</button>
+      </div>
+      <table class="v2-table">
+        <thead><tr><th>Month</th><th>Predicted</th><th>Observed</th><th>Gap</th></tr></thead>
+        <tbody id="v2Rows"></tbody>
+      </table>
+      <p class="v2-headline" id="v2Headline"></p>
+      <p class="v2-caveat" id="v2Caveat"></p>
+    </div>
+  </section>
+
+  <section id="tab-scenario" class="tab-panel">
+    <div class="scenario-panel">
+      <p>Pick a hypothetical peak shock to national unemployment, in percentage points above
+        the 2019-03 level. The reserve below is a linear interpolation between the nearest
+        precomputed scenario points. It is not a live model refit, because the sparse
+        <span class="term" title="A model estimating the chance of an event (here, default or
+        prepayment) at each point in a loan's life.">hazard models</span> behind this engine
+        can't run in a browser.</p>
+      <input type="range" id="scenarioSlider" min="-0.5" max="6.2" step="0.1" value="0">
+      <div class="scenario-marks" id="scenarioMarks"></div>
+      <div class="scenario-output">
+        <div class="counter-label">Reserve at this shock</div>
+        <div class="big" id="scenarioReserve">n/a</div>
+        <div class="counter-sub" id="scenarioBetween"></div>
+      </div>
+      <p class="scenario-note" id="scenarioOutOfRange"></p>
+      <div class="scenario-ref" id="scenarioRef"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h2>What this page does not show</h2>
+  <ul id="honestyList"></ul>
+  <p>Lending Club loan data redistributed on Kaggle (no licence stated by the uploader) and FRED
+  series (U.S. BLS, FHFA, Federal Reserve). Built with AI coding assistance (Claude). I chose the
+  questions, made the design calls and checked the results.</p>
+</footer>
+
+<script>
+const DATA_BASE = "assets/";
+
+function fmtUSD(v) {
+  if (v == null || isNaN(v)) return "n/a";
+  return "$" + Math.round(v).toLocaleString("en-US");
+}
+function fmtUSD2(v) {
+  if (v == null || isNaN(v)) return "n/a";
+  return "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function fmtPct(v, d) {
+  if (v == null || isNaN(v)) return "n/a";
+  return v.toFixed(d == null ? 2 : d) + "%";
+}
+function fmtPP(v) {
+  if (v == null || isNaN(v)) return "n/a";
+  return (v > 0 ? "+" : "") + v.toFixed(2) + "pp";
+}
+function runRef(id) {
+  return `<span class="run-ref" title="results/experiments.csv row ${id}">run ${id}</span>`;
+}
+function sortedRange(lo, hi) {
+  return [Math.min(lo, hi), Math.max(lo, hi)];
+}
+
+function colorForUR(ur) {
+  if (ur == null || isNaN(ur)) return "#e3ded6";
+  const t = Math.max(0, Math.min(1, ur / 30));
+  const lo = [252, 236, 198];   // pale amber, low unemployment
+  const hi = [150, 25, 25];     // dark red, high unemployment
+  const rgb = lo.map((c, i) => Math.round(c + (hi[i] - c) * t));
+  return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+}
+
+async function loadAll() {
+  const names = ["meta", "timeline", "state_ur", "observed", "disclosure_twin",
+                 "scenario_grid", "honesty_labels", "v2_compare"];
+  const entries = await Promise.all(
+    names.map(n => fetch(DATA_BASE + n + ".json").then(r => r.json()))
+  );
+  const data = {};
+  names.forEach((n, i) => { data[n] = entries[i]; });
+  return data;
+}
+
+function renderHonesty(list) {
+  const ul = document.getElementById("honestyList");
+  ul.innerHTML = "";
+  list.forEach(label => {
+    const li = document.createElement("li");
+    li.textContent = label;
+    ul.appendChild(li);
+  });
+}
+
+function renderLegend() {
+  const el = document.getElementById("legendScale");
+  const stops = [0, 5, 10, 15, 20, 25, 30];
+  el.innerHTML = stops.map(s =>
+    `<span class="swatch" style="background:${colorForUR(s)}" title="${s}%+"></span>`
+  ).join(" ");
+}
+
+function buildMap(stateUr) {
+  const map = document.getElementById("map");
+  map.innerHTML = "";
+  Object.keys(stateUr.regions).forEach(region => {
+    const col = document.createElement("div");
+    col.className = "region-col";
+    const h = document.createElement("h3");
+    h.textContent = region;
+    col.appendChild(h);
+    const grid = document.createElement("div");
+    grid.className = "region-grid";
+    stateUr.regions[region].slice().sort().forEach(code => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.id = "tile-" + code;
+      tile.textContent = code;
+      tile.title = stateUr.state_names[code] || code;
+      grid.appendChild(tile);
+    });
+    col.appendChild(grid);
+    map.appendChild(col);
+  });
+}
+
+function updateMap(stateUr, monthIdx) {
+  Object.keys(stateUr.state_ur).forEach(code => {
+    const tile = document.getElementById("tile-" + code);
+    if (!tile) return;
+    const ur = stateUr.state_ur[code][monthIdx];
+    tile.style.background = colorForUR(ur);
+    tile.title = `${stateUr.state_names[code] || code}: ${ur == null ? "n/a" : ur + "%"} `
+      + `unemployed, ${stateUr.months[monthIdx]}`;
+  });
+}
+
+function renderReferenceLines(bankFigures) {
+  const fed = bankFigures.fed_june_2020;
+  const td = bankFigures.td;
+  const el = document.getElementById("referenceLines");
+  el.innerHTML = `
+    <p><strong>Federal Reserve, June 2020 scenario band:</strong> peak unemployment
+      (<span class="term" title="Three Federal Reserve stress-test paths for how a recession
+      plays out: V-shaped (quick rebound), U-shaped (slower), W-shaped (double dip).">V/U/W</span>)
+      = ${fed.peak_unemployment_pct.V}% / ${fed.peak_unemployment_pct.U}% /
+      ${fed.peak_unemployment_pct.W}%; nine-quarter loan-loss rate
+      ${fed.nine_quarter_loan_loss_pct.V}% / ${fed.nine_quarter_loan_loss_pct.U}% /
+      ${fed.nine_quarter_loan_loss_pct.W}% (severely-adverse
+      <span class="term" title="DFAST: the Fed's Dodd-Frank Act Stress Test, its own severe
+      recession scenario for big banks.">DFAST</span>:
+      ${fed.nine_quarter_loan_loss_pct.severely_adverse_dfast}%). ${fed.scope_caveat}</p>
+    <p><strong>TD's disclosed performing-loan reserve (Canadian dollars):</strong> weighted
+      <span class="term" title="'Stage 1' = performing normally; 'Stage 2' = flagged as riskier
+      than when the loan was made; together, the reserve held against loans not yet in
+      default.">Stage 1+2</span>
+      <span class="term" title="Expected credit loss: the dollar amount set aside. The
+      whole page is about this number.">ECL</span> went from
+      C$${td.stage12_weighted_cad_m["2019"]}M (FY2019) to
+      C$${td.stage12_weighted_cad_m["2020"]}M (FY2020).</p>
+  `;
+}
+
+function renderBankNote(disclosure) {
+  const el = document.getElementById("bankNote");
+  const LABELS = {
+    "without_staging": "Reserve if no loan were moved to Stage 2",
+    "base_only": "Reserve under the base (no-stress) scenario only",
+    "downside_only": "Reserve under the downside scenario only",
+  };
+  const rows = disclosure.rows.map(r => {
+    const metric = LABELS[r.metric] || r.metric.replace(/_/g, " ");
+    const unit = r.unit === "pct" ? "%" : r.unit.replace(/_/g, " ");
+    return `<tr><td>${metric}</td><td>${r.institution}</td>` +
+      `<td>${r.value_m_or_pct}</td><td>${unit}</td></tr>`;
+  }).join("");
+  el.innerHTML = `
+    <p>${disclosure.caption} Bank books are mostly mortgages and cards. This engine covers
+      unsecured instalment loans and has no behavioural data beyond FICO (a consumer credit score).</p>
+    <table class="bank-table">
+      <thead><tr><th>Metric</th><th>Institution</th><th>Value</th><th>Unit</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="source-links">
+      <a href="${disclosure.bank_figures.td.url}" target="_blank" rel="noopener">TD, 2020 Annual Report</a>
+      &middot;
+      <a href="${disclosure.bank_figures.cibc.url}" target="_blank" rel="noopener">CIBC, SEC exhibit R16</a>
+      &middot;
+      <a href="${disclosure.bank_figures.fed_june_2020.url}" target="_blank" rel="noopener">Federal Reserve, June 2020</a>
+    </p>
+  `;
+}
+
+function renderObserved(observed, useHardship) {
+  const block = useHardship ? observed.with_hardship : observed.strict;
+  document.getElementById("distressValue").textContent =
+    `${block.n_distress.toLocaleString("en-US")} loans (${fmtPct(block.pct_funded)} of $ lent)`;
+  document.getElementById("distressSub").textContent =
+    `${fmtPct(block.pct_count)} by loan count, of ${observed.n_loans.toLocaleString("en-US")} `
+    + `loans. ${observed.observed_snapshot}.`;
+  document.getElementById("distressLabel").textContent = useHardship
+    ? "Loans late, charged off, Default, or in an active hardship plan: the registered 2020 "
+      + "outcome definition, by the file's own snapshot"
+    : "Loans 30+ days late, charged off, or Default only: the stricter, unregistered view, by "
+      + "the file's own snapshot";
+}
+
+function renderHeadlineCompare(observed) {
+  const predicted = observed.predicted_default_pct_sep2020;
+  const registeredPct = observed.with_hardship.pct_funded;
+  const strictPct = observed.strict.pct_funded;
+  const registeredGap = registeredPct - predicted;
+  const strictGap = strictPct - predicted;
+
+  document.getElementById("hcPredicted").innerHTML =
+    `${fmtPct(predicted)} ${runRef("r120")}`;
+  document.getElementById("hcRegistered").innerHTML =
+    `${fmtPct(registeredPct)} ${runRef("r218")}<br>`
+    + `<span style="font-size:0.95rem;font-weight:500;color:var(--muted)">`
+    + `<span class="term" title="pp = percentage points, the plain difference between two `
+    + `percentages, e.g. 17.6% minus 16.3% = 1.3pp.">${fmtPP(registeredGap)}</span> `
+    + `vs. predicted ${runRef("r219")}</span>`;
+  document.getElementById("hcStrict").innerHTML =
+    `${fmtPct(strictPct)} ${runRef("r121")}<br>`
+    + `<span style="font-size:0.95rem;font-weight:500;color:var(--muted)">`
+    + `${fmtPP(strictGap)} vs. predicted ${runRef("r123")}</span>`;
+  document.getElementById("hcTakeaway").innerHTML =
+    `On the definition locked in before 2020 was read, the model slightly `
+    + `<strong>under</strong>-predicted distress. If you drop hardship plans (which departs from `
+    + `what was registered), it <strong>over</strong>-predicted instead, by a wide margin. Both `
+    + `readings fit pandemic-era `
+    + `<span class="term" title="A payment pause or reduction granted during the pandemic, which `
+    + `can delay a loan's slide into default past this data's observation window.">forbearance`
+    + `</span> pushing losses past the end of this data: a loan that was not in distress yet `
+    + `<em>had not got there by the snapshot</em>, which is different from "never came". An `
+    + `ordinary model miss in the same direction can't be ruled out from this data alone, though.`;
+}
+
+function renderV2Panel(v2, series) {
+  document.getElementById("v2Intro").textContent =
+    "v1 is the real pre-registered result, frozen and left untouched. v2 is a refit with the "
+    + "same spec, built after reviewers had already seen v1's 2020 mismatch and traced one "
+    + "candidate cause to how late charge-offs get dated at the snapshot. So v2 is not blind, "
+    + "and it does not replace v1 as a committed forecast. It only checks whether that one fix "
+    + "explains v1's miss.";
+  const rows = v2.checkpoints[series].map(r => `
+    <tr>
+      <td>${r.target_month}</td>
+      <td>${fmtPct(r.predicted_pct)}</td>
+      <td>${fmtPct(r.observed_aligned_pct)}</td>
+      <td>${fmtPP(r.gap_pp)}</td>
+    </tr>
+  `).join("");
+  document.getElementById("v2Rows").innerHTML = rows;
+  const label = series === "v1" ? "v1 (frozen, blind)" : "v2 (not blind, diagnostic refit)";
+  const runs = series === "v1"
+    ? { reserve: "r069", per1000: "r070", sicr: "r071" }
+    : { reserve: "r207", per1000: "r191", sicr: "r192" };
+  document.getElementById("v2Headline").innerHTML =
+    `Headline reserve under ${label}: <strong>${fmtUSD(v2.headline_reserve_usd[series])}</strong> `
+    + `${runRef(runs.reserve)} (${fmtUSD2(v2.reserve_per_1000_usd[series])} per $1,000 lent `
+    + `${runRef(runs.per1000)}; staging's share of it: `
+    + `${fmtPct(v2.sicr_share_of_reserve[series] * 100)} ${runRef(runs.sicr)}).`;
+  document.getElementById("v2Caveat").textContent =
+    "v2 closes roughly 60-70% of v1's over-prediction gap at every 2020 checkpoint and at every "
+    + "credit grade. What is left grows with credit risk: grades F/G still over-predict by 8-11 "
+    + "percentage points after the fix. Details are in results/v2.md.";
+}
+
+function main() {
+  loadAll().then(data => {
+    const meta = data.meta;
+    document.getElementById("popSummary").textContent =
+      `${meta.n_loans_frozen.toLocaleString("en-US")} loans on the book at `
+      + `${meta.frozen_snapshot}, matched by id in the 2020 file `
+      + `(${meta.n_loans_on_book.toLocaleString("en-US")} on the book in total). `
+      + `${meta.n_states_above_training_range} states exceeded `
+      + `${meta.training_range_ur_pp}% unemployment in Jan-Sep 2020, outside this model's `
+      + `training range.`;
+    renderHonesty(data.honesty_labels);
+    renderHeadlineCompare(data.observed);
+    renderLegend();
+    buildMap(data.state_ur);
+    renderReferenceLines(data.disclosure_twin.bank_figures);
+    renderBankNote(data.disclosure_twin);
+
+    let v2Series = "v1";
+    renderV2Panel(data.v2_compare, v2Series);
+    document.querySelectorAll(".v2-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        v2Series = btn.dataset.series;
+        document.querySelectorAll(".v2-toggle-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderV2Panel(data.v2_compare, v2Series);
+      });
+    });
+
+    let hardship = true;
+    renderObserved(data.observed, hardship);
+    document.getElementById("hardshipToggle").addEventListener("change", e => {
+      hardship = e.target.checked;
+      renderObserved(data.observed, hardship);
+    });
+
+    const months = data.timeline.months;
+    const slider = document.getElementById("monthSlider");
+    const monthLabel = document.getElementById("monthLabel");
+    const reserveValue = document.getElementById("reserveValue");
+    const reserveSub = document.getElementById("reserveSub");
+
+    function renderMonth(idx) {
+      const row = data.timeline.rows[idx];
+      monthLabel.textContent = row.month;
+      reserveValue.textContent = fmtUSD(row.reserve_staging_only_usd);
+      const [econLo, econHi] = sortedRange(row.reserve_econ_ci_lo_usd, row.reserve_econ_ci_hi_usd);
+      reserveSub.textContent =
+        `economy-aware repricing (macro link not identified; see footer): `
+        + `${fmtUSD(econLo)} to ${fmtUSD(econHi)}. `
+        + `Max state unemployment seen: ${fmtPct(row.max_state_ur_pct, 1)}.`;
+      updateMap(data.state_ur, idx);
+    }
+    renderMonth(0);
+    slider.addEventListener("input", () => renderMonth(+slider.value));
+
+    let playing = false, timer = null;
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (playing) { clearInterval(timer); playing = false;
+        document.getElementById("playBtn").textContent = "▶ Play Jan-Sep 2020"; return; }
+      playing = true;
+      document.getElementById("playBtn").textContent = "⏸ Pause";
+      if (+slider.value >= months.length - 1) slider.value = 0;
+      timer = setInterval(() => {
+        let v = +slider.value;
+        if (v >= months.length - 1) {
+          clearInterval(timer); playing = false;
+          document.getElementById("playBtn").textContent = "▶ Play Jan-Sep 2020";
+          return;
+        }
+        slider.value = v + 1;
+        renderMonth(v + 1);
+      }, 900);
+    });
+
+    // -- scenario tab --
+    const points = data.scenario_grid.points.slice()
+      .sort((a, b) => a.peak_national_ur_delta_pp - b.peak_national_ur_delta_pp);
+    const sSlider = document.getElementById("scenarioSlider");
+    sSlider.min = points[0].peak_national_ur_delta_pp;
+    sSlider.max = points[points.length - 1].peak_national_ur_delta_pp;
+    document.getElementById("scenarioMarks").innerHTML = points.map(p =>
+      `<span>${p.scenario} (${p.peak_national_ur_delta_pp > 0 ? "+" : ""}${p.peak_national_ur_delta_pp}pp)</span>`
+    ).join("");
+
+    function interpReserve(x) {
+      for (let i = 0; i < points.length - 1; i++) {
+        const a = points[i], b = points[i + 1];
+        if (x >= a.peak_national_ur_delta_pp && x <= b.peak_national_ur_delta_pp) {
+          const span = b.peak_national_ur_delta_pp - a.peak_national_ur_delta_pp;
+          const t = span === 0 ? 0 : (x - a.peak_national_ur_delta_pp) / span;
+          return { value: a.reserve_usd + t * (b.reserve_usd - a.reserve_usd), a, b };
+        }
+      }
+      const edge = x < points[0].peak_national_ur_delta_pp ? points[0] : points[points.length - 1];
+      return { value: edge.reserve_usd, a: edge, b: edge };
+    }
+
+    function renderScenario() {
+      const x = +sSlider.value;
+      const { value, a, b } = interpReserve(x);
+      document.getElementById("scenarioReserve").textContent = fmtUSD(value);
+      document.getElementById("scenarioBetween").textContent = a.scenario === b.scenario
+        ? `at the precomputed "${a.scenario}" point`
+        : `between the precomputed "${a.scenario}" and "${b.scenario}" points`;
+      // Not a live per-state check: the slider is bounded to the registered scenario grid's own
+      // range (upside .. severe), and no state's 2019-03 unemployment level plus that grid's
+      // largest registered shock was found to cross the training-range ceiling (A12, severe
+      // scenario, 0 states -- results/scenarios.json). A delta-only comparison against a level
+      // threshold can never fire correctly, so this is a static disclosure, not computed from x.
+      document.getElementById("scenarioOutOfRange").textContent =
+        `No registered scenario path (upside through severe) pushes any state's unemployment `
+        + `past the ~${data.scenario_grid.out_of_range_ur_pp}% level the model was trained `
+        + `within.`;
+    }
+    sSlider.addEventListener("input", renderScenario);
+    renderScenario();
+
+    const sg = data.scenario_grid;
+    const [stressLo, stressHi] = sortedRange(sg.stress.uplift_pct_lo, sg.stress.uplift_pct_hi);
+    document.getElementById("scenarioRef").innerHTML =
+      `<p><strong>Probability-weighted reserve</strong> `
+      + `(base ${sg.weights.base * 100}% / upside ${sg.weights.upside * 100}% / `
+      + `adverse ${sg.weights.adverse * 100}% / severe ${sg.weights.severe * 100}%): `
+      + `${fmtUSD(sg.weighted_reserve_usd)} ${runRef("r092")}.</p>`
+      + `<p><strong>Stress</strong> (${sg.stress.scenario} vs. base): `
+      + `${fmtPct(sg.stress.uplift_pct)} uplift at the macro model's point estimate; `
+      + `range [${fmtPct(stressLo)}, ${fmtPct(stressHi)}] at its confidence bounds `
+      + `${runRef("r106")}, reported because the unemployment link is `
+      + `<span class="term" title="A 95% statistical interval that covers zero, meaning the data `
+      + `cannot rule out 'no effect', so the effect's size, and even its direction, is not `
+      + `pinned down ('not identified').">not identified</span>. `
+      + `Read the range as the main result and the point estimate as context.</p>`;
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+}
+
+main();
+</script>
+</body>
+</html>

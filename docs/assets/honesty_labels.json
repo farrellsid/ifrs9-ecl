@@ -1,0 +1,8 @@
+[
+  "Frozen model, fitted on data to March 2019. The 2020 outcome was already public; this is a test, not a forecast made at the time.",
+  "Outcomes observed to the snapshot month only; a loan whose outcome is unknown had not arrived by the snapshot, not \"never came\".",
+  "Unemployment above about 14% is outside the model's training range.",
+  "US unsecured personal loans. Bank figures are different loans: compare the shape, not the size.",
+  "Aggregates only; no cell under 100 loans.",
+  "Illustrative; not a bookable reserve."
+]

@@ -1,0 +1,19 @@
+{
+  "observed_snapshot": "Dec-2020 (the 2020 file's own snapshot -- 3 months after the frozen prediction's Sep-2020 horizon; see honesty labels)",
+  "n_loans": 912569,
+  "funded_amnt_usd": 14591330900.0,
+  "strict": {
+    "n_distress": 90297,
+    "pct_count": 9.894813433285593,
+    "pct_funded": 10.457889074395537
+  },
+  "with_hardship": {
+    "n_distress": 145589,
+    "pct_count": 15.953752538164238,
+    "pct_funded": 17.604149118433057
+  },
+  "predicted_default_pct_sep2020": 16.300096813207286,
+  "gap_pp": -5.84220773881175,
+  "reserve_demanded_sep2020_usd": 772633142.3708789,
+  "reserve_mar2019_baseline_usd": 1196806219.942655
+}

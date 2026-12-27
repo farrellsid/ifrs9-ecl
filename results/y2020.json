@@ -1,0 +1,111 @@
+{
+  "k": 6,
+  "n_loans_frozen": 912569,
+  "frozen_model_snapshot": "Mar-2019",
+  "predicted_month": "Sep-2020",
+  "predicted_series": "staging_only",
+  "observed": {
+    "n_frozen": 912569,
+    "funded_amnt_usd": 14591330900.0,
+    "n_distress_strict": 90297,
+    "n_distress_with_hardship": 145589,
+    "pct_count_strict": 9.894813433285593,
+    "pct_count_with_hardship": 15.953752538164238,
+    "pct_funded_strict": 10.457889074395537,
+    "pct_funded_with_hardship": 17.604149118433057,
+    "n_loans_dropped_subfloor": 2553
+  },
+  "y2020_predicted_default_pct": 16.300096813207286,
+  "y2020_observed_default_pct": 10.457889074395537,
+  "y2020_reserve_demanded_usd": 772633142.3708789,
+  "y2020_econ_reserve_sep_usd": 922811795.8070574,
+  "reserve_usd_mar2019_baseline": 1196806219.942655,
+  "gap_pp": -5.84220773881175,
+  "n_states_above_training_range_2020": 22,
+  "cibc_triplet": {
+    "without_staging_usd": 96363171.65997791,
+    "without_staging_pct_of_reserve": 8.048987621351495,
+    "base_only_usd": 12515471.465626955,
+    "base_only_pct_of_weighted": 1.0345724125497207,
+    "downside_only_usd": 26422135.883512974,
+    "downside_only_pct_of_weighted": 2.1841456744796472
+  },
+  "bank_figures": {
+    "td": {
+      "source": "TD Bank Group, 2020 Annual Report, consolidated financial statements (ECL sensitivity table), page 47. Figures are in Canadian dollars (C$).",
+      "url": "https://www.td.com/document/PDF/ar2020/ar2020-Consolidated-Financial-Statements.pdf",
+      "currency": "CAD",
+      "stage12_weighted_cad_m": {
+        "2019": 4271,
+        "2020": 8500
+      },
+      "stage12_base_cad_m": {
+        "2019": 4104,
+        "2020": 8157
+      },
+      "all_performing_12m_ecl_cad_m": {
+        "2019": 3672,
+        "2020": 6482
+      },
+      "lifetime_staging_increment_cad_m": {
+        "2019": 599,
+        "2020": 2018
+      },
+      "lifetime_staging_increment_pct": {
+        "2019": 16,
+        "2020": 31
+      },
+      "weighting_adds_pct": {
+        "2019": 3.9,
+        "2020": 4.0
+      }
+    },
+    "cibc": {
+      "source": "CIBC FY2020 staging and scenario sensitivity (SEC exhibit R16). Page: not given in the verified source (SEC HTML exhibit, no page numbers). Figures are in Canadian dollars (C$).",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045520/000119312520308976/R16.htm",
+      "currency": "CAD",
+      "without_staging_lower_cad_m": {
+        "2019": 305,
+        "2020": 743
+      },
+      "base_only_lower_cad_m": {
+        "2019": 63,
+        "2020": 204
+      },
+      "downside_only_higher_cad_m": {
+        "2019": 254,
+        "2020": 938
+      }
+    },
+    "fed_june_2020": {
+      "source": "Federal Reserve, Assessment of Bank Capital during the Recent Coronavirus Event (June 2020). Page: not given in the verified source (web page, not a PDF with page numbers).",
+      "url": "https://federalreserve.gov/publications/assessment-of-bank-capital-during-the-recent-coronavirus-event-june-2020.htm",
+      "peak_unemployment_pct": {
+        "V": 19.5,
+        "U": 15.6,
+        "W": 16.0
+      },
+      "nine_quarter_loan_loss_pct": {
+        "V": 8.2,
+        "U": 10.3,
+        "W": 9.9,
+        "severely_adverse_dfast": 6.3
+      },
+      "caveat": "The Fed states this analysis \"does not take into account the effects of the unprecedented government support\".",
+      "scope_caveat": "Whole-bank loan portfolios (not unsecured consumer loans only) over nine quarters (2.25 years), not an 18-month window. Shape, not size: this is a different population and a different horizon from the 18-month unsecured-consumer number below (Mar-2019 snapshot through Sep-2020), not a like-for-like check."
+    },
+    "not_extracted": [
+      "RBC",
+      "BMO",
+      "Scotiabank"
+    ]
+  },
+  "honesty_labels": [
+    "Frozen model, fitted on data to March 2019. The 2020 outcome was already public; this is a test, not a forecast made at the time.",
+    "Outcomes observed to the snapshot month only; a loan whose outcome is unknown had not arrived by the snapshot, not \"never came\".",
+    "Unemployment above about 14% is outside the model's training range.",
+    "US unsecured personal loans. Bank figures are different loans: compare the shape, not the size.",
+    "Aggregates only; no cell under 100 loans.",
+    "Illustrative; not a bookable reserve."
+  ]
+}

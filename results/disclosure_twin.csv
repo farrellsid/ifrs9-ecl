@@ -1,0 +1,9 @@
+metric,institution,value_m_or_pct,unit
+without_staging,"TD (2020, C$)",31.0,pct
+without_staging,"CIBC (2020, C$)",743.0,cad_m_lower
+without_staging,"Engine (2019-03 snapshot, US$)",96.36,usd_m_lower
+base_only,"TD (2020, C$)",4.0,pct
+base_only,"CIBC (2020, C$)",204.0,cad_m_lower
+base_only,"Engine (2019-03 snapshot, US$)",12.52,usd_m_lower
+downside_only,"CIBC (2020, C$)",938.0,cad_m_higher
+downside_only,"Engine (adverse, 2019-03 snapshot, US$)",26.42,usd_m_higher
